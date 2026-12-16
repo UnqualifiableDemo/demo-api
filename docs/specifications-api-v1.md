@@ -30,3 +30,16 @@ modification et ignore une suppression absente. Conserver cette asymétrie
 (404, 404, 204). Aucun PATCH ni filtre V1. Appliquer la même validation
 après fusion et comparer le filtre comme pour l’unicité. PUT remplace tout,
 y compris les champs facultatifs omis. Pas de contradiction métier relevée.
+
+## Comportement attendu en V2
+
+Le serveur arbitre les règles pour tous les consommateurs. Civilité
+(male, female), type (individual, professional, association), nom, prénom,
+e-mail et les deux préférences sont requis à la création. Les préférences
+sont indépendantes, y compris sans numéro de téléphone. Un client supprimé
+libère son adresse. Aucune valeur de démonstration n’est préchargée.
+
+Le suivi d’un client repose sur son id immuable. Consulter le
+[contrat](api-contract.md) pour les noms JSON, les valeurs nulles et
+les erreurs. La future application Flutter devra conserver cet id, mapper
+les noms internes des énumérations et interpréter les codes d’erreur.

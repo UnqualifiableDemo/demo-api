@@ -12,8 +12,8 @@ def create_app() -> FastAPI:
     install_handlers(app)
     app.include_router(router, prefix=API_PREFIX)
 
-    @app.get("/health")
-    def health():
+    @app.get("/health", tags=["Technique"], summary="Vérifier la disponibilité")
+    def health() -> dict[str, str]:
         return {"status": "ok"}
 
     return app

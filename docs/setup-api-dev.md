@@ -31,17 +31,35 @@ des prérequis, puis vérifiées ensemble sur l’hôte.
 | [Uvicorn 0.58.0](https://pypi.org/project/uvicorn/0.58.0/) | 3.11 | Serveur ASGI sans extras |
 | [pytest 9.2.0](https://pypi.org/project/pytest/9.2.0/) | 3.10 | Tests paramétrés et fixtures |
 | [HTTPX 0.29.0](https://pypi.org/project/httpx/0.29.0/) | 3.10 | ASGITransport et requêtes HTTP réelles |
+| [Ruff 0.17.7](https://pypi.org/project/ruff/0.17.7/) | 3.7 | Analyse statique et formatage dans un seul outil de développement |
 
-Les 22 distributions installées satisfont leurs contraintes Python.
-Seule [pydantic-core 2.50.5](https://pypi.org/project/pydantic-core/2.50.5/#files)
-utilise une roue native cp314-cp314-macosx_11_0_arm64. Les autres sont
-universelles. Le verrou conserve les sources PyPI et empreintes des fichiers.
-Installation sans compilation et contrôle uv pip check réussis.
+Les trois premières dépendances suffisent à l’exécution. pytest, HTTPX et
+Ruff appartiennent au groupe dev. Parmi les 23 distributions installées,
+[pydantic-core 2.50.5](https://pypi.org/project/pydantic-core/2.50.5/#files)
+utilise une roue cp314-cp314-macosx_11_0_arm64 et Ruff une roue
+py3-none-macosx_11_0_arm64. Les autres sont universelles. Le verrou
+conserve les sources et empreintes des distributions.
 
-## Résultats
+## Reproduire depuis la racine du dépôt
 
-29 tests pytest réussis, dont validation V1, isolation, unicité sous 32
-tentatives concurrentes, contrat OpenAPI et CRUD via transport ASGI.
-Le script smoke a démarré Uvicorn sur un port local dynamique, vérifié
-health, liste vide, création, lecture, PATCH, PUT, suppression et liste
-finale vide, puis arrêté le processus. Aucun test Flutter ou Robot Framework.
+Installer au préalable uv et CPython 3.14.6 ARM64. Le premier téléchargement
+nécessite l’accès à PyPI ou un cache déjà alimenté.
+
+```sh
+uv --version
+uv --cache-dir .uv-cache python list --only-installed
+scripts/api install
+.venv/bin/python -V
+uv --cache-dir .uv-cache pip check
+scripts/api test
+scripts/api smoke
+```
+
+Le lanceur définit le cache local et exécute
+`uv sync --locked --no-build --no-python-downloads --python 3.14.6`.
+L’installation échoue si le verrou diverge ou si cette version manque.
+Pour reformater, utiliser `.venv/bin/ruff format app scripts tests`.
+Après modification du contrat, exécuter `scripts/api export` et examiner
+le diff de [l’export](openapi.json) avant les tests.
+
+Voir [le bilan des essais](development-api-v1.md).

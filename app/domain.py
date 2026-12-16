@@ -32,7 +32,9 @@ class ClientNotFound(Exception):
 
 _ATOM = r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+"
 _LABEL = r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?"
-_EMAIL = re.compile(rf"{_ATOM}(?:\.{_ATOM})*@(?:{_LABEL}\.)+{_LABEL}", re.I | re.ASCII)
+_EMAIL = re.compile(
+    rf"{_ATOM}(?:\.{_ATOM})*@(?:{_LABEL}\.)+{_LABEL}", re.IGNORECASE | re.ASCII
+)
 
 
 # Unicode White_Space et BOM, comme String.trim de Dart.
@@ -55,9 +57,9 @@ class Client:
     lastname: str
     firstname: str
     email: str
-    customerType: CustomerType
-    emailNotifications: bool
-    smsNotifications: bool
+    customer_type: CustomerType
+    email_notifications: bool
+    sms_notifications: bool
     phone: str | None = None
     city: str | None = None
 

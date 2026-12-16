@@ -34,7 +34,9 @@ class InMemoryClientRepository:
 
     def find_by_email(self, key: str):
         with self._lock:
-            return next((c for c in self._clients.values() if email_key(c.email) == key), None)
+            return next(
+                (c for c in self._clients.values() if email_key(c.email) == key), None
+            )
 
     def save(self, client: Client):
         with self._lock:
