@@ -28,7 +28,7 @@ def call():
 def test_health_and_schema(call):
     assert call("GET", "/health").json() == {"status": "ok"}
     spec = call("GET", "/openapi.json").json()
-    assert spec["info"]["version"] == "0.1.0"
+    assert spec["info"]["version"] == "1.0.0"
     assert set(spec["paths"][URL + "/{id}"]) == {"get", "put", "patch", "delete"}
     assert "required" not in spec["components"]["schemas"]["ClientPatch"]
 

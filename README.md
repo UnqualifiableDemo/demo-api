@@ -1,7 +1,6 @@
 # demo-api
 
-API des clients d’Unqualifiable Demo V2. Version interne 0.1.0, première
-release stable prévue v1.0.0, contrat HTTP sous `/api/v1`.
+API des clients d’Unqualifiable Demo V2. [Version candidate 1.0.0](docs/release-v1.md), compatible avec demo-mobile 2.0.0+4 et demo-automation 2.0.0, contrat HTTP sous `/api/v1`.
 
 ## Démarrage rapide
 

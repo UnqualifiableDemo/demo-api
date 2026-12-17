@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## 0.1.0 — En développement
+## 1.0.0 — Candidate
 
 - Ajout du contrôle de disponibilité et du contrat REST v1 des clients.
 - Stockage en mémoire, unicité de l’e-mail, recherche et modifications partielles.
