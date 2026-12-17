@@ -107,7 +107,7 @@ Extrait du POST réel avec données fictives, réponse 201 et emplacement
 `/api/v1/clients/da5147d1-d3ae-4206-bc90-3bef9bdb451e`.
 
 ```json
-{"civility":"female","lastname":"Martin","firstname":"Ada","email":"ada@example.org","phone":null,"city":null,"customerType":"individual","emailNotifications":true,"smsNotifications":false,"id":"da5147d1-d3ae-4206-bc90-3bef9bdb451e"}
+{"civility":"female","lastname":"Aumaly","firstname":"Anne","email":"anne@example.org","phone":null,"city":null,"customerType":"individual","emailNotifications":true,"smsNotifications":false,"id":"da5147d1-d3ae-4206-bc90-3bef9bdb451e"}
 ```
 
 Les [requêtes exécutées](../scripts/smoke.py) et les

@@ -13,9 +13,9 @@ import httpx
 URL = "/api/v1/clients"
 DATA = {
     "civility": "female",
-    "firstname": "Ada",
-    "lastname": "Martin",
-    "email": "ada@example.org",
+    "firstname": "Anne",
+    "lastname": "Aumaly",
+    "email": "anne@example.org",
     "customerType": "individual",
     "emailNotifications": True,
     "smsNotifications": False,
@@ -98,7 +98,7 @@ def qualify(client):
     assert created.json() == entity and path == URL + "/" + entity["id"]
     assert check(client, "GET", path, 200).json() == entity
     assert check(
-        client, "GET", URL, 200, params={"email": " ADA@EXAMPLE.ORG "}
+        client, "GET", URL, 200, params={"email": " ANNE@EXAMPLE.ORG "}
     ).json() == [entity]
     full = DATA | {"phone": "0123"}
     entity["phone"] = "0123"

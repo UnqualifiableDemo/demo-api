@@ -23,10 +23,10 @@ def service():
     [
         " ",
         "incorrect",
-        "ada.@exemple.fr",
-        "ada@exemple..fr",
+        "anne.@exemple.fr",
+        "anne@exemple..fr",
         "à@exemple.fr",
-        "ada@-exemple.fr",
+        "anne@-exemple.fr",
         ".a@example.org",
         "a@b-.fr",
     ],
@@ -52,7 +52,7 @@ def test_concurrent_uniqueness(service, data):
     def attempt(i):
         try:
             service.create(
-                data | {"email": data["email"] if i % 2 else "ADA@EXEMPLE.FR"}
+                data | {"email": data["email"] if i % 2 else "ANNE@EXEMPLE.FR"}
             )
             return True
         except DuplicateEmail:
@@ -66,11 +66,11 @@ def test_concurrent_uniqueness(service, data):
 def test_normalization_and_update(service, data):
     client = service.create(data)
     assert (client.firstname, client.lastname, client.email) == (
-        "Ada",
-        "Martin",
-        "Ada@exemple.fr",
+        "Anne",
+        "Aumaly",
+        "Anne@exemple.fr",
     )
-    updated = service.update(client.id, {"phone": "  ", "email": "ADA@exemple.fr"})
+    updated = service.update(client.id, {"phone": "  ", "email": "ANNE@exemple.fr"})
     assert updated.id == client.id and updated.phone is None
     with pytest.raises(DuplicateEmail):
         service.create(data)

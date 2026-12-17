@@ -5,9 +5,9 @@ from .domain import Civility, CustomerType
 
 EXAMPLE = {
     "civility": "female",
-    "lastname": "Martin",
-    "firstname": "Ada",
-    "email": "ada@example.org",
+    "lastname": "Aumaly",
+    "firstname": "Anne",
+    "email": "anne@example.org",
     "phone": "0123456789",
     "city": "Paris",
     "customerType": "individual",

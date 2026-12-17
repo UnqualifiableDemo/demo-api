@@ -16,10 +16,10 @@
             "city": "Paris",
             "civility": "female",
             "customerType": "individual",
-            "email": "ada@example.org",
+            "email": "anne@example.org",
             "emailNotifications": true,
-            "firstname": "Ada",
-            "lastname": "Martin",
+            "firstname": "Anne",
+            "lastname": "Aumaly",
             "phone": "0123456789",
             "smsNotifications": false
           }
@@ -153,10 +153,10 @@
             "city": "Paris",
             "civility": "female",
             "customerType": "individual",
-            "email": "ada@example.org",
+            "email": "anne@example.org",
             "emailNotifications": true,
-            "firstname": "Ada",
-            "lastname": "Martin",
+            "firstname": "Anne",
+            "lastname": "Aumaly",
             "phone": "0123456789",
             "smsNotifications": false
           }
@@ -230,11 +230,11 @@
             "city": "Paris",
             "civility": "female",
             "customerType": "individual",
-            "email": "ada@example.org",
+            "email": "anne@example.org",
             "emailNotifications": true,
-            "firstname": "Ada",
+            "firstname": "Anne",
             "id": "ef1e9657-d578-48ee-87d7-ae345cda2157",
-            "lastname": "Martin",
+            "lastname": "Aumaly",
             "phone": "0123456789",
             "smsNotifications": false
           }

@@ -37,36 +37,36 @@ def test_lifecycle(call, data):
     assert call("GET").json() == []
     response = call("POST", json=data)
     assert response.status_code == 201
-    ada = response.json()
-    assert UUID(ada["id"]).version == 4
+    anne = response.json()
+    assert UUID(anne["id"]).version == 4
     path = response.headers["location"]
-    assert path == URL + "/" + ada["id"]
-    assert ada == data | {
-        "id": ada["id"],
-        "lastname": "Martin",
-        "firstname": "Ada",
-        "email": "Ada@exemple.fr",
+    assert path == URL + "/" + anne["id"]
+    assert anne == data | {
+        "id": anne["id"],
+        "lastname": "Aumaly",
+        "firstname": "Anne",
+        "email": "Anne@exemple.fr",
         "phone": "01234",
         "city": "Paris",
     }
-    assert call("GET", path).json() == ada
+    assert call("GET", path).json() == anne
     other = call(
         "POST",
         json=data
         | {"email": "b+c@test.fr", "civility": "male", "customerType": "association"},
     ).json()
-    assert call("GET", params={"email": " ADA@EXEMPLE.FR "}).json() == [ada]
+    assert call("GET", params={"email": " ANNE@EXEMPLE.FR "}).json() == [anne]
     assert call("GET", params={"email": "b+c@test.fr"}).json() == [other]
     assert call("GET", params={"email": "none@test.fr"}).json() == []
-    changes = {"email": "ADA@exemple.fr", "city": None, "smsNotifications": True}
+    changes = {"email": "ANNE@exemple.fr", "city": None, "smsNotifications": True}
     patched = call("PATCH", path, json=changes)
     assert patched.status_code == 200
-    assert patched.json() == ada | changes
+    assert patched.json() == anne | changes
     assert call("GET").json() == [patched.json(), other]
     del data["phone"], data["city"]
     full = call("PUT", path, json=data | {"customerType": "individual"})
     assert full.status_code == 200
-    assert full.json() == ada | {
+    assert full.json() == anne | {
         "phone": None,
         "city": None,
         "customerType": "individual",
@@ -90,7 +90,7 @@ def test_conflict(call, data, method):
     first = call("POST", json=data).json()
     second = call("POST", json=data | {"email": "b@test.fr"}).json()
     path = URL if method == "POST" else URL + "/" + second["id"]
-    response = call(method, path, json=data | {"email": " ADA@EXEMPLE.FR "})
+    response = call(method, path, json=data | {"email": " ANNE@EXEMPLE.FR "})
     assert response.status_code == 409
     assert response.json() == {
         "code": "EMAIL_ALREADY_EXISTS",
@@ -205,4 +205,4 @@ def test_patch_empty_and_invalid(call, data):
         call("PATCH", path, json={"firstname": None}).json()["code"]
         == "INVALID_REQUEST"
     )
-    assert call("GET", path).json()["firstname"] == "Ada"
+    assert call("GET", path).json()["firstname"] == "Anne"

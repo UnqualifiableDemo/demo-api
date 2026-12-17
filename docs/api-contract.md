@@ -13,8 +13,8 @@ en particulier le signe + dans une adresse.
 ```sh
 curl -i http://127.0.0.1:8000/api/v1/clients \
   -H 'Content-Type: application/json' \
-  -d '{"civility":"female","lastname":"Martin","firstname":"Ada","email":"Ada@example.org","phone":"0123456789","city":"Paris","customerType":"professional","emailNotifications":true,"smsNotifications":false}'
-curl -G http://127.0.0.1:8000/api/v1/clients --data-urlencode 'email=ada@example.org'
+  -d '{"civility":"female","lastname":"Aumaly","firstname":"Anne","email":"Anne@example.org","phone":"0123456789","city":"Paris","customerType":"professional","emailNotifications":true,"smsNotifications":false}'
+curl -G http://127.0.0.1:8000/api/v1/clients --data-urlencode 'email=anne@example.org'
 ```
 
 | Méthode | Chemin | Succès |
@@ -75,11 +75,11 @@ Le script extrait l’id, contrôle le conflit, puis nettoie sa propre donnée.
 ```sh
 set -e
 base=http://127.0.0.1:8000/api/v1/clients
-body='{"civility":"female","firstname":"Ada","lastname":"Martin","email":"ada@example.org","customerType":"individual","emailNotifications":true,"smsNotifications":false}'
+body='{"civility":"female","firstname":"Anne","lastname":"Aumaly","email":"anne@example.org","customerType":"individual","emailNotifications":true,"smsNotifications":false}'
 created=$(curl -fsS "$base" --json "$body")
 id=$(printf '%s' "$created" | .venv/bin/python -c 'import json,sys; print(json.load(sys.stdin)["id"])')
 curl -i "$base/$id"
-curl -i -G "$base" --data-urlencode 'email=ADA@example.org'
+curl -i -G "$base" --data-urlencode 'email=ANNE@example.org'
 curl -i -X PUT "$base/$id" --json "$body"
 curl -i -X PATCH "$base/$id" --json '{"phone":"0123","city":null}'
 curl -i "$base" --json "$body"

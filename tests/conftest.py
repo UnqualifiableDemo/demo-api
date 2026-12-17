@@ -5,9 +5,9 @@ import pytest
 def data():
     return {
         "civility": "female",
-        "lastname": " Martin ",
-        "firstname": " Ada ",
-        "email": " Ada@exemple.fr ",
+        "lastname": " Aumaly ",
+        "firstname": " Anne ",
+        "email": " Anne@exemple.fr ",
         "phone": " 01234 ",
         "city": " Paris ",
         "customerType": "professional",
