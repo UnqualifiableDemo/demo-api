@@ -1,5 +1,7 @@
 # Qualification locale du 16 décembre 2026
 
+> Note de publication V2. Le dépôt demo-automation est privé. Son accès est facultatif pour utiliser cette application. Les constats ci-dessous datent des essais d’origine.
+
 macOS 26.6.2 (25G83), arm64, 143 Gio disponibles au contrôle initial.
 Git 2.54.0, uv 0.13.7. Python détectés par uv avec cache temporaire
 3.9.6, 3.11.18, 3.14.6, 3.14.10 et 3.15.2. Sélection explicite de

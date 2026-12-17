@@ -1,5 +1,7 @@
 # Rapport de développement et qualification de demo-api
 
+> Note de publication V2. Le dépôt demo-automation est privé. Son accès est facultatif pour utiliser cette application. Les constats ci-dessous datent des essais d’origine.
+
 16 décembre 2026 · Unqualifiable Demo V2 · dépôt 0.1.0 · contrat REST v1
 
 **GO technique pour préparer l’intégration Flutter après validation du jalon.**

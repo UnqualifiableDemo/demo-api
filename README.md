@@ -1,6 +1,6 @@
 # demo-api
 
-API des clients d’Unqualifiable Demo V2. [Version candidate 1.0.0](docs/release-v1.md), compatible avec demo-mobile 2.0.0+4 et demo-automation 2.0.0, contrat HTTP sous `/api/v1`.
+[FastAPI — gestion des clients](docs/release-v1.md) pour Unqualifiable Demo V2. La version 1.0.0 fournit le contrat HTTP sous `/api/v1`. Elle fonctionne seule ou avec [demo-mobile 2.0.0+4](https://github.com/UnqualifiableDemo/demo-mobile). Licence [MIT](LICENSE).
 
 ## Démarrage rapide
 
