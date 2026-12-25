@@ -28,7 +28,7 @@ def call():
 def test_health_and_schema(call):
     assert call("GET", "/health").json() == {"status": "ok"}
     spec = call("GET", "/openapi.json").json()
-    assert spec["info"]["version"] == "1.0.0"
+    assert spec["info"]["version"] == "1.2.0"
     assert set(spec["paths"][URL + "/{id}"]) == {"get", "put", "patch", "delete"}
     assert "required" not in spec["components"]["schemas"]["ClientPatch"]
 
@@ -206,3 +206,84 @@ def test_patch_empty_and_invalid(call, data):
         == "INVALID_REQUEST"
     )
     assert call("GET", path).json()["firstname"] == "Anne"
+
+
+def test_contrat_francais_et_partage_v1(call):
+    import json
+    from pathlib import Path
+
+    from app.francais import EXEMPLE
+
+    url = "/api/v2/clients"
+    spec = call("GET", "/api/v2/openapi.json").json()
+    assert spec == json.loads(
+        (Path(__file__).parents[2] / "docs/openapi-v2.json").read_text()
+    )
+    fiche = EXEMPLE | {"prenom": "Élodie"}
+    creation = call("POST", url, json=fiche)
+    assert creation.status_code == 201, creation.text
+    identifiant = creation.json()["id"]
+    chemin = f"{url}/{identifiant}"
+    assert creation.headers["location"] == chemin
+    assert creation.json() == fiche | {"id": identifiant}
+    assert call("GET", url, params={"mail": " ANNE@EXAMPLE.ORG "}).json() == [
+        creation.json()
+    ]
+    assert call("GET", url, params={"mail": "autre@example.org"}).json() == []
+    ancien = f"{URL}/{identifiant}"
+    assert call("GET", ancien).json()["customerType"] == "professional"
+    assert call("PATCH", ancien, json={"city": "Nîmes"}).status_code == 200
+    assert call("GET", chemin).json()["ville"] == "Nîmes"
+    assert call("PATCH", chemin, json={"ville": None}).json()["ville"] is None
+    assert call("PATCH", chemin, json={}).json()["prenom"] == "Élodie"
+    assert (
+        call(
+            "PUT",
+            chemin,
+            json=fiche | {"civilite": "monsieur", "typeClient": "particulier"},
+        ).status_code
+        == 200
+    )
+    assert call("GET", ancien).json()["civility"] == "male"
+    assert call("DELETE", chemin).status_code == 204
+    assert call("GET", chemin).json()["code"] == "CLIENT_INTROUVABLE"
+
+
+def test_rejets_francais(call):
+    from app.francais import EXEMPLE
+
+    url = "/api/v2/clients"
+    client = call("POST", url, json=EXEMPLE).json()
+    chemin = f"{url}/{client['id']}"
+    conflit = call("POST", url, json=EXEMPLE)
+    assert conflit.status_code == 409
+    assert conflit.json()["champ"] == "mail"
+    assert conflit.json()["code"] == "MAIL_DEJA_UTILISE"
+    for champ, valeur in [
+        ("city", "Paris"),
+        ("civilite", "female"),
+        ("notificationsSms", 1),
+        ("typeClient", None),
+        ("nom", " "),
+        ("mail", "xxx"),
+    ]:
+        refus = call("PATCH", chemin, json={champ: valeur})
+        assert refus.status_code == 422
+        assert refus.json()["champ"] == champ
+        assert refus.json()["code"] in {"CHAMP_INVALIDE", "REQUETE_INVALIDE"}
+    assert call("GET", chemin).json() == client
+
+
+@pytest.mark.parametrize("civilite", ["monsieur", "madame"])
+@pytest.mark.parametrize("type_client", ["particulier", "professionnel", "association"])
+def test_enumerations_francaises(call, civilite, type_client):
+    from app.francais import EXEMPLE
+
+    fiche = EXEMPLE | {"civilite": civilite, "typeClient": type_client}
+    creation = call("POST", "/api/v2/clients", json=fiche)
+    assert creation.status_code == 201
+    lecture = call("GET", creation.headers["location"])
+    assert lecture.status_code == 200
+    for reponse in (creation, lecture):
+        assert reponse.json()["civilite"] == civilite
+        assert reponse.json()["typeClient"] == type_client

@@ -1,0 +1,770 @@
+{
+  "components": {
+    "schemas": {
+      "Civilite": {
+        "enum": [
+          "monsieur",
+          "madame"
+        ],
+        "title": "Civilite",
+        "type": "string"
+      },
+      "ClientEnregistre": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "civilite": "madame",
+            "id": "ef1e9657-d578-48ee-87d7-ae345cda2157",
+            "mail": "anne@example.org",
+            "nom": "Aumaly",
+            "notificationsMail": true,
+            "notificationsSms": false,
+            "prenom": "Anne",
+            "telephone": "0612345678",
+            "typeClient": "professionnel",
+            "ville": "Paris"
+          }
+        ],
+        "properties": {
+          "civilite": {
+            "$ref": "#/components/schemas/Civilite"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "mail": {
+            "pattern": "^[\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]*[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?[\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]*$",
+            "title": "Mail",
+            "type": "string"
+          },
+          "nom": {
+            "minLength": 1,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "title": "Nom",
+            "type": "string"
+          },
+          "notificationsMail": {
+            "title": "Notificationsmail",
+            "type": "boolean"
+          },
+          "notificationsSms": {
+            "title": "Notificationssms",
+            "type": "boolean"
+          },
+          "prenom": {
+            "minLength": 1,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "title": "Prenom",
+            "type": "string"
+          },
+          "telephone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telephone"
+          },
+          "typeClient": {
+            "$ref": "#/components/schemas/TypeClient"
+          },
+          "ville": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ville"
+          }
+        },
+        "required": [
+          "civilite",
+          "nom",
+          "prenom",
+          "mail",
+          "telephone",
+          "ville",
+          "typeClient",
+          "notificationsMail",
+          "notificationsSms",
+          "id"
+        ],
+        "title": "ClientEnregistre",
+        "type": "object"
+      },
+      "Erreur": {
+        "properties": {
+          "champ": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Champ"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "detail"
+        ],
+        "title": "Erreur",
+        "type": "object"
+      },
+      "FicheClient": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "civilite": "madame",
+            "mail": "anne@example.org",
+            "nom": "Aumaly",
+            "notificationsMail": true,
+            "notificationsSms": false,
+            "prenom": "Anne",
+            "telephone": "0612345678",
+            "typeClient": "professionnel",
+            "ville": "Paris"
+          }
+        ],
+        "properties": {
+          "civilite": {
+            "$ref": "#/components/schemas/Civilite"
+          },
+          "mail": {
+            "pattern": "^[\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]*[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?[\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]*$",
+            "title": "Mail",
+            "type": "string"
+          },
+          "nom": {
+            "minLength": 1,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "title": "Nom",
+            "type": "string"
+          },
+          "notificationsMail": {
+            "title": "Notificationsmail",
+            "type": "boolean"
+          },
+          "notificationsSms": {
+            "title": "Notificationssms",
+            "type": "boolean"
+          },
+          "prenom": {
+            "minLength": 1,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "title": "Prenom",
+            "type": "string"
+          },
+          "telephone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telephone"
+          },
+          "typeClient": {
+            "$ref": "#/components/schemas/TypeClient"
+          },
+          "ville": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ville"
+          }
+        },
+        "required": [
+          "civilite",
+          "nom",
+          "prenom",
+          "mail",
+          "typeClient",
+          "notificationsMail",
+          "notificationsSms"
+        ],
+        "title": "FicheClient",
+        "type": "object"
+      },
+      "Modification": {
+        "additionalProperties": false,
+        "examples": [
+          {
+            "ville": "Lyon"
+          }
+        ],
+        "properties": {
+          "civilite": {
+            "$ref": "#/components/schemas/Civilite"
+          },
+          "mail": {
+            "pattern": "^[\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]*[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?[\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]*$",
+            "title": "Mail",
+            "type": "string"
+          },
+          "nom": {
+            "minLength": 1,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "title": "Nom",
+            "type": "string"
+          },
+          "notificationsMail": {
+            "title": "Notificationsmail",
+            "type": "boolean"
+          },
+          "notificationsSms": {
+            "title": "Notificationssms",
+            "type": "boolean"
+          },
+          "prenom": {
+            "minLength": 1,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "title": "Prenom",
+            "type": "string"
+          },
+          "telephone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telephone"
+          },
+          "typeClient": {
+            "$ref": "#/components/schemas/TypeClient"
+          },
+          "ville": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ville"
+          }
+        },
+        "title": "Modification",
+        "type": "object"
+      },
+      "TypeClient": {
+        "enum": [
+          "particulier",
+          "professionnel",
+          "association"
+        ],
+        "title": "TypeClient",
+        "type": "string"
+      }
+    }
+  },
+  "info": {
+    "title": "Gestion des clients",
+    "version": "1.2.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/clients": {
+      "get": {
+        "operationId": "lister_clients_clients_get",
+        "parameters": [
+          {
+            "description": "Adresse exacte, sans distinction de casse",
+            "in": "query",
+            "name": "mail",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Adresse exacte, sans distinction de casse",
+              "title": "Mail"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ClientEnregistre"
+                  },
+                  "title": "Response Lister Clients Clients Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Méthode non autorisée"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Requête ou champ invalide"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Erreur interne"
+          }
+        },
+        "summary": "Lister par ordre de création ou filtrer",
+        "tags": [
+          "Clients"
+        ]
+      },
+      "post": {
+        "operationId": "creer_client_clients_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FicheClient"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientEnregistre"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Location": {
+                "description": "Chemin du client créé",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Méthode non autorisée"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "MAIL_DEJA_UTILISE"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Requête ou champ invalide"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Erreur interne"
+          }
+        },
+        "summary": "Créer un client",
+        "tags": [
+          "Clients"
+        ]
+      }
+    },
+    "/clients/{id}": {
+      "delete": {
+        "operationId": "supprimer_client_clients__id__delete",
+        "parameters": [
+          {
+            "description": "Identifiant du client",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Identifiant du client",
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Méthode non autorisée"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Requête ou champ invalide"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Erreur interne"
+          }
+        },
+        "summary": "Supprimer un client, même déjà absent",
+        "tags": [
+          "Clients"
+        ]
+      },
+      "get": {
+        "operationId": "consulter_client_clients__id__get",
+        "parameters": [
+          {
+            "description": "Identifiant du client",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Identifiant du client",
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientEnregistre"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "CLIENT_INTROUVABLE"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Méthode non autorisée"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Requête ou champ invalide"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Erreur interne"
+          }
+        },
+        "summary": "Consulter un client",
+        "tags": [
+          "Clients"
+        ]
+      },
+      "patch": {
+        "operationId": "modifier_client_clients__id__patch",
+        "parameters": [
+          {
+            "description": "Identifiant du client",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Identifiant du client",
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Modification"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientEnregistre"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "CLIENT_INTROUVABLE"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Méthode non autorisée"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "MAIL_DEJA_UTILISE"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Requête ou champ invalide"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Erreur interne"
+          }
+        },
+        "summary": "Modifier uniquement les champs fournis",
+        "tags": [
+          "Clients"
+        ]
+      },
+      "put": {
+        "operationId": "remplacer_client_clients__id__put",
+        "parameters": [
+          {
+            "description": "Identifiant du client",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "Identifiant du client",
+              "format": "uuid",
+              "title": "Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FicheClient"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientEnregistre"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "CLIENT_INTROUVABLE"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Méthode non autorisée"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "MAIL_DEJA_UTILISE"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Requête ou champ invalide"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erreur"
+                }
+              }
+            },
+            "description": "Erreur interne"
+          }
+        },
+        "summary": "Remplacer le client et effacer les options absentes",
+        "tags": [
+          "Clients"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/api/v2"
+    }
+  ]
+}

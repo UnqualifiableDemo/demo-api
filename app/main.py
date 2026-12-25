@@ -4,6 +4,7 @@ from .config import API_PREFIX, VERSION
 from .errors import install_handlers
 from .repository import InMemoryClientRepository
 from .routes import router
+from .routes_fr import router as router_fr
 
 
 def create_app() -> FastAPI:
@@ -11,6 +12,18 @@ def create_app() -> FastAPI:
     app.state.repository = InMemoryClientRepository()
     install_handlers(app)
     app.include_router(router, prefix=API_PREFIX)
+
+    api_fr = FastAPI(
+        title="Gestion des clients",
+        version=VERSION,
+        servers=[{"url": "/api/v2"}],
+        root_path_in_servers=False,
+    )
+    api_fr.state.repository = app.state.repository
+    install_handlers(api_fr, francais=True)
+    api_fr.include_router(router_fr)
+    app.mount("/api/v2", api_fr)
+    app.state.api_fr = api_fr
 
     @app.get("/health", tags=["Technique"], summary="Vérifier la disponibilité")
     def health() -> dict[str, str]:

@@ -30,20 +30,19 @@ class ClientNotFound(Exception):
         super().__init__("Client introuvable.")
 
 
-_ATOM = r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+"
-_LABEL = r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?"
-_EMAIL = re.compile(
-    rf"{_ATOM}(?:\.{_ATOM})*@(?:{_LABEL}\.)+{_LABEL}", re.IGNORECASE | re.ASCII
-)
+_ATOM = r"[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+"
+_LABEL = r"[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?"
+EMAIL_PATTERN = rf"{_ATOM}(?:\.{_ATOM})*@(?:{_LABEL}\.)+{_LABEL}"
+_EMAIL = re.compile(EMAIL_PATTERN)
 
 
 # Unicode White_Space et BOM, comme String.trim de Dart.
-_WHITESPACE = "\t\n\v\f\r \x85\xa0\u1680\u2028\u2029\u202f\u205f\u3000\ufeff"
-_WHITESPACE += "".join(map(chr, range(0x2000, 0x200B)))
+WHITESPACE = "\t\n\v\f\r \x85\xa0\u1680\u2028\u2029\u202f\u205f\u3000\ufeff"
+WHITESPACE += "".join(map(chr, range(0x2000, 0x200B)))
 
 
 def trim(value: str) -> str:
-    return value.strip(_WHITESPACE)
+    return value.strip(WHITESPACE)
 
 
 def email_key(value: str) -> str:

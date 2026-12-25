@@ -34,10 +34,11 @@ def address(mode: str) -> tuple[str, int]:
 
 def main(mode: str) -> None:
     if mode == "export":
-        content = json.dumps(
-            app.openapi(), ensure_ascii=False, indent=2, sort_keys=True
-        )
-        Path("docs/openapi.json").write_text(content + "\n", encoding="utf-8")
+        for name, api in [("openapi", app), ("openapi-v2", app.state.api_fr)]:
+            content = json.dumps(
+                api.openapi(), ensure_ascii=False, indent=2, sort_keys=True
+            )
+            Path(f"docs/{name}.json").write_text(content + "\n", encoding="utf-8")
         return
     host, port = address(mode)
     if mode == "health":
