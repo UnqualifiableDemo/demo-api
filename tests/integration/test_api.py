@@ -28,7 +28,7 @@ def call():
 def test_health_and_schema(call):
     assert call("GET", "/health").json() == {"status": "ok"}
     spec = call("GET", "/openapi.json").json()
-    assert spec["info"]["version"] == "1.2.0"
+    assert spec["info"]["version"] == "2.0.0"
     assert set(spec["paths"][URL + "/{id}"]) == {"get", "put", "patch", "delete"}
     assert "required" not in spec["components"]["schemas"]["ClientPatch"]
 
@@ -287,3 +287,60 @@ def test_enumerations_francaises(call, civilite, type_client):
     for reponse in (creation, lecture):
         assert reponse.json()["civilite"] == civilite
         assert reponse.json()["typeClient"] == type_client
+
+
+@pytest.mark.parametrize("champ,libelle", [("nom", "nom"), ("prenom", "prénom")])
+@pytest.mark.parametrize("methode", ["POST", "PUT", "PATCH"])
+def test_longueur_minimale_v2(call, champ, libelle, methode):
+    from app.francais import EXEMPLE
+
+    url = "/api/v2/clients"
+    chemin = url
+    if methode != "POST":
+        chemin = call("POST", url, json=EXEMPLE).headers["location"]
+    avant = call("GET", url).json()
+    base = {} if methode == "PATCH" else EXEMPLE
+    for valeur in ("A", " \tÉ\u00a0"):
+        refus = call(methode, chemin, json=base | {champ: valeur})
+        assert refus.status_code == 422
+        assert refus.json() == {
+            "code": "CHAMP_INVALIDE",
+            "champ": champ,
+            "detail": f"Le {libelle} doit contenir au moins 2 caractères.",
+        }
+        assert call("GET", url).json() == avant
+    succes = call(methode, chemin, json=base | {champ: " Éa "})
+    assert succes.status_code == (201 if methode == "POST" else 200)
+    assert succes.json()[champ] == "Éa"
+
+
+def test_noms_courts_v1_restent_lisibles_en_v2(call, data):
+    creation = call("POST", json=data | {"lastname": "A", "firstname": "B"})
+    assert creation.status_code == 201
+    chemin = "/api/v2/clients/" + creation.json()["id"]
+    assert call("GET", chemin).json()["nom"] == "A"
+    assert call("PATCH", chemin, json={"ville": "Lyon"}).json()["prenom"] == "B"
+
+
+def test_longueur_minimale_openapi_v2(call):
+    schemas = call("GET", "/api/v2/openapi.json").json()["components"]["schemas"]
+    for modele in ("FicheClient", "Modification"):
+        for champ in ("nom", "prenom"):
+            assert schemas[modele]["properties"][champ]["minLength"] == 2
+
+
+def test_methodes_non_prises_en_charge_v2(call):
+    from app.francais import EXEMPLE
+
+    url = "/api/v2/clients"
+    fiche = call("POST", url, json=EXEMPLE).json()
+    for methode, chemin in [("DELETE", url), ("POST", f"{url}/{fiche['id']}")]:
+        refus = call(methode, chemin)
+        assert refus.status_code != 404
+        assert refus.is_client_error
+        assert "code" not in refus.json()
+    assert call("GET", url).json() == [fiche]
+    spec = call("GET", "/api/v2/openapi.json").json()
+    for path in spec["paths"].values():
+        for operation in path.values():
+            assert "405" not in operation["responses"]

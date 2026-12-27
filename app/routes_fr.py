@@ -13,7 +13,6 @@ router = APIRouter(
     prefix="/clients",
     tags=["Clients"],
     responses={
-        405: {"model": Erreur, "description": "Méthode non autorisée"},
         500: {"model": Erreur, "description": "Erreur interne"},
         422: {"model": Erreur, "description": "Requête ou champ invalide"},
     },

@@ -1,6 +1,7 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-from .config import API_PREFIX, VERSION
+from .config import API_PREFIX, VERSION, web_origin
 from .errors import install_handlers
 from .repository import InMemoryClientRepository
 from .routes import router
@@ -19,6 +20,13 @@ def create_app() -> FastAPI:
         servers=[{"url": "/api/v2"}],
         root_path_in_servers=False,
     )
+    if origin := web_origin():
+        api_fr.add_middleware(
+            CORSMiddleware,
+            allow_origins=[origin],
+            allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+            allow_headers=["Content-Type"],
+        )
     api_fr.state.repository = app.state.repository
     install_handlers(api_fr, francais=True)
     api_fr.include_router(router_fr)

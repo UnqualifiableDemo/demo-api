@@ -153,8 +153,9 @@
             "type": "string"
           },
           "nom": {
-            "minLength": 1,
-            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "description": "Au moins deux caractères après retrait des espaces en début et fin.",
+            "minLength": 2,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a][\\s\\S]*[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
             "title": "Nom",
             "type": "string"
           },
@@ -167,8 +168,9 @@
             "type": "boolean"
           },
           "prenom": {
-            "minLength": 1,
-            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "description": "Au moins deux caractères après retrait des espaces en début et fin.",
+            "minLength": 2,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a][\\s\\S]*[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
             "title": "Prenom",
             "type": "string"
           },
@@ -227,8 +229,9 @@
             "type": "string"
           },
           "nom": {
-            "minLength": 1,
-            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "description": "Au moins deux caractères après retrait des espaces en début et fin.",
+            "minLength": 2,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a][\\s\\S]*[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
             "title": "Nom",
             "type": "string"
           },
@@ -241,8 +244,9 @@
             "type": "boolean"
           },
           "prenom": {
-            "minLength": 1,
-            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
+            "description": "Au moins deux caractères après retrait des espaces en début et fin.",
+            "minLength": 2,
+            "pattern": "[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a][\\s\\S]*[^\\u0009\\u000a\\u000b\\u000c\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a]",
             "title": "Prenom",
             "type": "string"
           },
@@ -288,7 +292,7 @@
   },
   "info": {
     "title": "Gestion des clients",
-    "version": "1.2.0"
+    "version": "2.0.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -329,16 +333,6 @@
               }
             },
             "description": "Successful Response"
-          },
-          "405": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Erreur"
-                }
-              }
-            },
-            "description": "Méthode non autorisée"
           },
           "422": {
             "content": {
@@ -397,16 +391,6 @@
               }
             }
           },
-          "405": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Erreur"
-                }
-              }
-            },
-            "description": "Méthode non autorisée"
-          },
           "409": {
             "content": {
               "application/json": {
@@ -464,16 +448,6 @@
         "responses": {
           "204": {
             "description": "Successful Response"
-          },
-          "405": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Erreur"
-                }
-              }
-            },
-            "description": "Méthode non autorisée"
           },
           "422": {
             "content": {
@@ -537,16 +511,6 @@
               }
             },
             "description": "CLIENT_INTROUVABLE"
-          },
-          "405": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Erreur"
-                }
-              }
-            },
-            "description": "Méthode non autorisée"
           },
           "422": {
             "content": {
@@ -620,16 +584,6 @@
               }
             },
             "description": "CLIENT_INTROUVABLE"
-          },
-          "405": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Erreur"
-                }
-              }
-            },
-            "description": "Méthode non autorisée"
           },
           "409": {
             "content": {
@@ -713,16 +667,6 @@
               }
             },
             "description": "CLIENT_INTROUVABLE"
-          },
-          "405": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Erreur"
-                }
-              }
-            },
-            "description": "Méthode non autorisée"
           },
           "409": {
             "content": {

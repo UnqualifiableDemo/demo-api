@@ -1,5 +1,16 @@
 # Journal des modifications
 
+## 2.0.0
+
+Le préfixe /api/v2 est conservé. Deux ruptures depuis v1.2.0 concernent les clients français. POST et PUT exigent au moins deux caractères après trim pour nom et prenom. PATCH applique cette règle aux champs présents. Une initiale produit 422 CHAMP_INVALIDE. Le 405 disparaît du schéma français. Lire detail et Allow pour un POST sur une route de détail. CORS facultatif via API_WEB_ORIGIN.
+
+## Non publié
+
+- CORS facultatif sur /api/v2 via API_WEB_ORIGIN. POST, PUT et PATCH exigent deux caractères après élagage pour nom et prenom fournis. La v2 délègue désormais les erreurs 405 à FastAPI.
+
+- Retrait de la réponse 405 du contrat OpenAPI v2 sans ajout de réponse de remplacement.
+- En v2, les champs `nom` et `prenom` exigent chacun deux caractères minimum après retrait des espaces périphériques en POST, PUT et PATCH.
+
 ## 1.2.0 — 2026-12-25
 
 - Ajout du contrat français sous `/api/v2/clients`, avec filtre par `mail`, énumérations et erreurs en français.

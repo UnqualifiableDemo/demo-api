@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import FastAPI, Request
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
@@ -21,7 +22,6 @@ _REQUIRED = {
 _CODES = {
     "CLIENT_NOT_FOUND": "CLIENT_INTROUVABLE",
     "ROUTE_NOT_FOUND": "ROUTE_INTROUVABLE",
-    "METHOD_NOT_ALLOWED": "METHODE_NON_AUTORISEE",
     "EMAIL_ALREADY_EXISTS": "MAIL_DEJA_UTILISE",
     "INVALID_REQUEST": "REQUETE_INVALIDE",
     "INVALID_FIELD": "CHAMP_INVALIDE",
@@ -53,12 +53,14 @@ def install_handlers(app: FastAPI, *, francais: bool = False):
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException):
+        if exc.status_code == 404:
+            return error(404, "ROUTE_NOT_FOUND", "Route introuvable.")
+        if francais:
+            return await http_exception_handler(request, exc)
         if exc.status_code == 405:
             return error(
                 405, "METHOD_NOT_ALLOWED", "Méthode non autorisée.", headers=exc.headers
             )
-        if exc.status_code == 404:
-            return error(404, "ROUTE_NOT_FOUND", "Route introuvable.")
         return error(
             exc.status_code, "HTTP_ERROR", "Requête refusée.", headers=exc.headers
         )

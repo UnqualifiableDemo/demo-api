@@ -6,11 +6,30 @@ from typing import Annotated
 
 from pydantic import MISSING, BaseModel, ConfigDict, Field, StrictBool
 
-from .domain import EMAIL_PATTERN, WHITESPACE, Civility, Client, CustomerType
+from .domain import (
+    EMAIL_PATTERN,
+    WHITESPACE,
+    Civility,
+    Client,
+    CustomerType,
+    InvalidField,
+    trim,
+)
 
 # Décrire les contraintes sans déplacer les erreurs métier vers Pydantic.
 ESPACES = "".join(rf"\u{ord(c):04x}" for c in WHITESPACE)
 Nom = Annotated[
+    str,
+    Field(
+        description="Au moins deux caractères après retrait des espaces en début et fin.",
+        json_schema_extra={
+            "minLength": 2,
+            "pattern": rf"[^{ESPACES}][\s\S]*[^{ESPACES}]",
+        },
+    ),
+]
+# Le dépôt partagé peut contenir des noms d'un caractère saisis via la v1.
+NomEnregistre = Annotated[
     str, Field(json_schema_extra={"pattern": f"[^{ESPACES}]", "minLength": 1})
 ]
 Mail = Annotated[
@@ -71,6 +90,14 @@ class Donnees(BaseModel):
 
     def pour_service(self) -> dict:
         valeurs = self.model_dump()
+        for champ, libelle in (("nom", "nom"), ("prenom", "prénom")):
+            if champ in valeurs:
+                valeur = trim(valeurs[champ])
+                if valeur and len(valeur) < 2:
+                    raise InvalidField(
+                        CHAMPS[champ],
+                        f"Le {libelle} doit contenir au moins 2 caractères.",
+                    )
         if "civilite" in valeurs:
             valeurs["civilite"] = CIVILITES[valeurs["civilite"]]
         if "typeClient" in valeurs:
@@ -111,6 +138,8 @@ class ClientEnregistre(FicheClient):
         }
     )
     id: str
+    nom: NomEnregistre
+    prenom: NomEnregistre
     telephone: str | None
     ville: str | None
 

@@ -24,7 +24,8 @@ Le serveur renvoie 201 et ajoute un `id` généré. L’en-tête `Location` cont
 
 - La civilité accepte `madame` et `monsieur`. Le type accepte `particulier`, `professionnel` et `association`.
 - Seuls `telephone` et `ville` sont facultatifs. Les chaînes vides y deviennent `null`. Utiliser une chaîne pour conserver le zéro du téléphone.
-- Les deux préférences sont des booléens JSON. Les noms et prénoms doivent contenir au moins un caractère autre qu’une espace. Les accents sont conservés.
+- Les deux préférences sont des booléens JSON.
+- En POST et PUT, `nom` et `prenom` sont obligatoires et doivent chacun contenir au moins **2 caractères** après retrait des espaces en début et en fin. En PATCH, la règle s’applique aux champs fournis. Les accents sont conservés. Par exemple, `" Li "` devient `"Li"` et `" É "` est refusé avec le statut 422 et le code `CHAMP_INVALIDE`.
 - Le mail est unique, sans distinction de casse ni d’espaces périphériques.
 
 ## Relire, modifier et supprimer
@@ -46,8 +47,8 @@ Dans Robot Framework, vérifier le statut HTTP puis le champ `code`. Une deuxiè
 {"code":"MAIL_DEJA_UTILISE","detail":"Cette adresse e-mail est déjà utilisée.","champ":"mail"}
 ```
 
-Une erreur globale indique `"champ": null`. Les autres codes sont `CLIENT_INTROUVABLE` ou `ROUTE_INTROUVABLE` (404), `METHODE_NON_AUTORISEE` (405), `REQUETE_INVALIDE` ou `CHAMP_INVALIDE` (422) et `ERREUR_INTERNE` (500).
+Une erreur globale indique `"champ": null`. Les autres codes sont `CLIENT_INTROUVABLE` ou `ROUTE_INTROUVABLE` (404), `REQUETE_INVALIDE` ou `CHAMP_INVALIDE` (422) et `ERREUR_INTERNE` (500).
 
 ## Compatibilité
 
-Le [contrat v1](api-contract.md) et le contrat français accèdent aux mêmes fiches dans un processus. Une suppression via une version affecte donc aussi l’autre. Le serveur vide la mémoire à chaque redémarrage. Le contrôle technique commun reste `GET /health`.
+Les fiches créées via la v1 avec un nom ou un prénom d’un seul caractère restent lisibles en v2. Le [contrat v1](api-contract.md) et le contrat français accèdent aux mêmes fiches dans un processus. Une suppression via une version affecte donc aussi l’autre. Le serveur vide la mémoire à chaque redémarrage. Le contrôle technique commun reste `GET /health`.
