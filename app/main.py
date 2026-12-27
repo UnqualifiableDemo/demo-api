@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -10,7 +12,15 @@ from .routes_fr import router as router_fr
 
 def create_app() -> FastAPI:
     app = FastAPI(title="Unqualifiable Demo · Clients", version=VERSION)
-    app.state.repository = InMemoryClientRepository()
+    match os.getenv("CLIENT_REPOSITORY", "memory"):
+        case "memory":
+            app.state.repository = InMemoryClientRepository()
+        case "postgres":
+            from .postgres import PostgresRepository
+
+            app.state.repository = PostgresRepository()
+        case _:
+            raise ValueError("CLIENT_REPOSITORY invalide")
     install_handlers(app)
     app.include_router(router, prefix=API_PREFIX)
 
@@ -35,6 +45,9 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["Technique"], summary="Vérifier la disponibilité")
     def health() -> dict[str, str]:
+        if hasattr(app.state.repository, "engine"):
+            with app.state.repository.engine.connect() as connection:
+                connection.exec_driver_sql("SELECT 1 FROM clients LIMIT 0")
         return {"status": "ok"}
 
     return app

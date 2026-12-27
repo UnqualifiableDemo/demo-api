@@ -1,0 +1,19 @@
+name: unqualifiable-v3
+services:
+  db:
+    image: postgres:19.0
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      ROBOT_PASSWORD: ${ROBOT_PASSWORD:?}
+    ports:
+      - "127.0.0.1:${V3_PORT:-55432}:5432"
+    volumes:
+      - data:/var/lib/postgresql
+      - ./reader.sh:/docker-entrypoint-initdb.d/reader.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "demo"]
+      interval: 2s
+      retries: 30
+volumes:
+  data:
