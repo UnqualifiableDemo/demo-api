@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## 2.1.0 — Candidat local
+## 3.0.0 — 27 décembre 2026
 
 Le dépôt PostgreSQL optionnel partage les clients entre v1 et v2. Compose initialise le volume local et Alembic applique la migration 001. La mémoire reste le choix par défaut. Les deux contrats OpenAPI changent uniquement de version.
 

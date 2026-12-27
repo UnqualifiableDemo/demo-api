@@ -2,9 +2,9 @@
 
 [Démarrage et CORS](docs/run-api.md)
 
-Avec demo-api 2.1.0 et demo-mobile 2.3.0, utiliser [le contrat français et ses exemples](docs/api-francais.md) sous `/api/v2/clients`. Le serveur partage les mêmes fiches avec la v1.
+Avec demo-api 3.0.0 et demo-mobile 2.3.0, utiliser [le contrat français et ses exemples](docs/api-francais.md) sous `/api/v2/clients`. Le serveur partage les mêmes fiches avec la v1.
 
-[FastAPI — gestion des clients](docs/release-v1.md) pour Unqualifiable Demo V2. Le contrat historique `/api/v1` reste compatible avec [demo-mobile 2.0.0+4](https://github.com/UnqualifiableDemo/demo-mobile). Licence [MIT](LICENSE).
+[FastAPI — gestion des clients](docs/release-v1.md) pour Unqualifiable Demo V3. Le contrat historique `/api/v1` reste compatible avec [demo-mobile 2.0.0+4](https://github.com/UnqualifiableDemo/demo-mobile). Licence [MIT](LICENSE).
 
 ## Démarrage rapide
 
